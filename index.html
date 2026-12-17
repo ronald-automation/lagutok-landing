@@ -3,9 +3,1734 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lagutok Wellness Center</title>
+<title>Lagutok Wellness Center — Chiropractic &amp; Physiotherapy in Davao City</title>
+<meta name="description" content="Lagutok Wellness Center offers osteopathic and chiropractic care, physiotherapy, and sports recovery in Obrero, Davao City. Book an appointment online.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" type="image/jpeg" href="assets/images/lagutok-images/logo-lagutok.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bone:#F4F1EA;
+    --white:#FFFFFF;
+    --sage:#E6ECE6;
+    --pine:#12332C;
+    --pine-soft:#1B443B;
+    --pine-deep:#0D2621;
+    --ink:#16211E;
+    --muted:#4E5E58;
+    --ember:#B83A1E;
+    --ember-bright:#D64B2A;
+    --on-dark:#F4F1EA;
+    --on-dark-muted:#C9D8D0;
+    --on-dark-accent:#E8A08A;
+    --line:rgba(18,51,44,.13);
+    --line-strong:rgba(18,51,44,.22);
+    --line-dark:rgba(244,241,234,.16);
+    --r-lg:24px;
+    --r-md:16px;
+    --r-sm:12px;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.32,.72,0,1);
+    --font-sans:'Schibsted Grotesk','Avenir Next','Segoe UI',system-ui,sans-serif;
+    --font-serif:'Instrument Serif','Iowan Old Style','Palatino Linotype',serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+    scroll-padding-top:96px;
+    overflow-x:clip;
+    -webkit-text-size-adjust:100%;
+  }
+  body{
+    margin:0;
+    font-family:var(--font-sans);
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--bone);
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.menu-open{overflow:hidden;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  button{font:inherit;color:inherit;}
+  ::selection{background:var(--pine);color:var(--bone);}
+
+  :focus-visible{
+    outline:2px solid var(--ember-bright);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+  .band-dark :focus-visible{outline-color:var(--bone);}
+
+  .skip-link{
+    position:fixed;
+    top:10px;
+    left:10px;
+    z-index:100;
+    padding:12px 18px;
+    border-radius:999px;
+    background:var(--pine);
+    color:var(--bone);
+    font-weight:600;
+    font-size:.9rem;
+    text-decoration:none;
+    transform:translateY(-200%);
+    transition:transform .3s var(--ease);
+  }
+  .skip-link:focus{transform:translateY(0);}
+
+  .wrap{
+    width:100%;
+    max-width:1280px;
+    margin-inline:auto;
+    padding-inline:clamp(18px,4vw,40px);
+  }
+
+  /* ---------- Typography ---------- */
+  h1,h2,h3,p,figure,blockquote{margin:0;}
+  h1,h2{
+    font-weight:600;
+    color:var(--pine);
+    text-wrap:balance;
+  }
+  h1{
+    font-size:clamp(2.55rem,5.4vw,4.85rem);
+    line-height:1.01;
+    letter-spacing:-.035em;
+  }
+  h2{
+    font-size:clamp(2rem,3.6vw,3.15rem);
+    line-height:1.06;
+    letter-spacing:-.03em;
+  }
+  h3{
+    font-size:1.18rem;
+    font-weight:600;
+    letter-spacing:-.015em;
+    line-height:1.3;
+    color:var(--pine);
+  }
+  .em{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:-.012em;
+    font-size:1.09em;
+    line-height:.95;
+    color:var(--ember);
+  }
+  .lede{
+    font-size:clamp(1.05rem,1.3vw,1.2rem);
+    line-height:1.6;
+    color:var(--muted);
+    max-width:56ch;
+  }
+  .band-dark h2,.band-dark h3{color:var(--on-dark);}
+  .band-dark .em{color:var(--on-dark-accent);}
+  .band-dark .lede{color:var(--on-dark-muted);}
+
+  .section{
+    position:relative;
+    padding-block:clamp(76px,9vw,136px);
+  }
+  .band-sage{background:var(--sage);}
+  .band-dark{background:var(--pine);color:var(--on-dark);}
+
+  /* ---------- Buttons & links ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    min-height:52px;
+    padding:7px 9px 7px 24px;
+    border-radius:999px;
+    border:1px solid transparent;
+    background:var(--pine);
+    color:var(--bone);
+    font-weight:600;
+    font-size:.975rem;
+    letter-spacing:-.005em;
+    line-height:1.2;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 32px -20px rgba(13,38,33,.6);
+    transition:transform .5s var(--ease-soft),background-color .35s var(--ease-soft),color .35s var(--ease-soft),box-shadow .5s var(--ease-soft);
+  }
+  .btn:hover{
+    background:var(--pine-soft);
+    transform:translateY(-2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 22px 38px -20px rgba(13,38,33,.65);
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-icon{
+    width:36px;
+    height:36px;
+    flex:none;
+    border-radius:50%;
+    background:rgba(244,241,234,.14);
+    display:grid;
+    place-items:center;
+    transition:transform .5s var(--ease-soft),background-color .35s var(--ease-soft);
+  }
+  .btn:hover .btn-icon{
+    transform:translate(3px,-1px) scale(1.05);
+    background:var(--ember-bright);
+  }
+  .btn:active .btn-icon{transform:translate(3px,-1px) scale(1);}
+  .btn-sm{
+    min-height:44px;
+    padding:4px 6px 4px 18px;
+    gap:10px;
+    font-size:.9rem;
+  }
+  .btn-sm .btn-icon{width:32px;height:32px;}
+
+  .band-dark .btn{
+    background:var(--bone);
+    color:var(--pine);
+    box-shadow:0 18px 36px -22px rgba(0,0,0,.6);
+  }
+  .band-dark .btn:hover{background:var(--white);}
+  .band-dark .btn-icon{background:rgba(18,51,44,.1);}
+
+  .text-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-height:44px;
+    color:var(--ember);
+    font-weight:600;
+    font-size:.975rem;
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:5px;
+    text-decoration-color:rgba(184,58,30,.4);
+    transition:text-decoration-color .3s var(--ease-soft);
+  }
+  .text-link:hover{text-decoration-color:var(--ember);}
+  .text-link svg{transition:transform .45s var(--ease-soft);}
+  .text-link:hover svg{transform:translate(2px,-2px);}
+  .band-dark .text-link{color:var(--on-dark-accent);text-decoration-color:rgba(232,160,138,.45);}
+
+  /* ---------- Reveal motion ---------- */
+  .js .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .9s var(--ease-soft),transform .9s var(--ease-soft);
+    transition-delay:var(--delay,0ms);
+  }
+  .js .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:70;
+    padding:10px 0 0;
+  }
+  .nav-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:62px;
+    padding:8px 8px 8px 12px;
+    border-radius:999px;
+    background:rgba(244,241,234,.9);
+    border:1px solid rgba(18,51,44,.1);
+    box-shadow:0 18px 40px -26px rgba(13,38,33,.45);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);
+    backdrop-filter:blur(18px) saturate(1.2);
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:11px;
+    min-height:44px;
+    text-decoration:none;
+    color:var(--ink);
+    flex:none;
+  }
+  .brand img{
+    width:40px;
+    height:40px;
+    border-radius:11px;
+    object-fit:cover;
+    box-shadow:0 0 0 1px rgba(18,51,44,.08);
+  }
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    line-height:1;
+  }
+  .brand-text strong{
+    font-size:1.02rem;
+    font-weight:700;
+    letter-spacing:-.025em;
+  }
+  .brand-text span{
+    font-size:.6rem;
+    font-weight:600;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .desktop-nav{display:none;}
+  .nav-actions{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex:none;
+  }
+  .nav-phone{
+    display:none;
+    align-items:center;
+    gap:8px;
+    min-height:44px;
+    padding:0 12px;
+    border-radius:999px;
+    font-size:.9rem;
+    font-weight:600;
+    letter-spacing:-.005em;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background-color .3s var(--ease-soft);
+  }
+  .nav-phone:hover{background:rgba(18,51,44,.06);}
+  .nav-phone svg{flex:none;color:var(--pine);}
+  .nav-cta{display:none;}
+  .icon-btn,
+  .menu-toggle{
+    width:46px;
+    height:46px;
+    flex:none;
+    display:inline-grid;
+    place-items:center;
+    padding:0;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    text-decoration:none;
+    cursor:pointer;
+    transition:background-color .3s var(--ease-soft),transform .45s var(--ease-soft);
+  }
+  .icon-btn:hover,
+  .menu-toggle:hover{background:rgba(18,51,44,.06);}
+  .menu-toggle:active{transform:scale(.94);}
+  .menu-lines{
+    position:relative;
+    display:block;
+    width:20px;
+    height:12px;
+  }
+  .menu-lines span{
+    position:absolute;
+    left:0;
+    width:100%;
+    height:1.5px;
+    border-radius:2px;
+    background:var(--ink);
+    transition:transform .45s var(--ease-soft);
+  }
+  .menu-lines span:nth-child(1){top:2px;}
+  .menu-lines span:nth-child(2){bottom:2px;}
+  .menu-toggle[aria-expanded="true"] .menu-lines span:nth-child(1){transform:translateY(3.25px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] .menu-lines span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg);}
+
+  @media (min-width:640px){
+    .nav-phone{display:inline-flex;}
+    .nav-phone-icon{display:none;}
+  }
+  @media (min-width:768px){
+    .nav-cta{display:inline-flex;}
+  }
+  @media (min-width:1180px){
+    .desktop-nav{
+      display:flex;
+      align-items:center;
+      gap:2px;
+    }
+    .desktop-nav a{
+      display:inline-flex;
+      align-items:center;
+      min-height:44px;
+      padding:0 13px;
+      border-radius:999px;
+      font-size:.92rem;
+      font-weight:500;
+      color:var(--ink);
+      text-decoration:none;
+      transition:background-color .3s var(--ease-soft);
+    }
+    .desktop-nav a:hover{background:rgba(18,51,44,.06);}
+    .menu-toggle{display:none;}
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:28px;
+    padding:104px clamp(20px,5vw,44px) 36px;
+    background:rgba(13,38,33,.97);
+    -webkit-backdrop-filter:blur(20px);
+    backdrop-filter:blur(20px);
+    color:var(--bone);
+    overflow-y:auto;
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .45s var(--ease-soft),visibility 0s linear .45s;
+  }
+  .mobile-menu.is-open{
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    transition:opacity .5s var(--ease-soft),visibility 0s;
+  }
+  .mobile-menu nav{display:flex;flex-direction:column;}
+  .menu-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:56px;
+    padding:8px 0;
+    font-size:clamp(1.5rem,6.2vw,2.05rem);
+    font-weight:600;
+    letter-spacing:-.025em;
+    line-height:1.15;
+    color:var(--bone);
+    text-decoration:none;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .menu-link svg{opacity:.45;flex:none;}
+  .mobile-menu .stagger{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .55s var(--ease-soft),transform .65s var(--ease-soft);
+    transition-delay:0ms;
+  }
+  .mobile-menu.is-open .stagger{
+    opacity:1;
+    transform:translateY(0);
+    transition-delay:calc(90ms + var(--i,0) * 55ms);
+  }
+  .menu-foot{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .menu-foot .btn{
+    align-self:flex-start;
+    background:var(--bone);
+    color:var(--pine);
+    box-shadow:0 18px 36px -22px rgba(0,0,0,.6);
+  }
+  .menu-foot .btn:hover{background:var(--white);}
+  .menu-foot .btn-icon{background:rgba(18,51,44,.1);}
+  .menu-foot-phone{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    min-height:44px;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:-.01em;
+    color:var(--bone);
+    text-decoration:none;
+  }
+  .menu-foot-note{
+    font-size:.9rem;
+    line-height:1.55;
+    color:var(--on-dark-muted);
+    max-width:34ch;
+  }
+  @media (min-width:1180px){
+    .mobile-menu{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    display:flex;
+    align-items:center;
+    min-height:100dvh;
+    padding:clamp(28px,4.5vw,52px) 0 clamp(56px,7vw,92px);
+    overflow:clip;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:0;
+    width:44%;
+    background:var(--pine);
+    border-radius:40px 0 0 40px;
+    display:none;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(34px,6vw,64px);
+    align-items:center;
+  }
+  .hero-copy h1{margin-bottom:20px;}
+  .hero-copy .lede{margin-bottom:28px;max-width:46ch;}
+  .hero-visual{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    justify-self:center;
+  }
+  .slider-shell{
+    position:relative;
+    padding:8px;
+    border-radius:26px;
+    background:rgba(255,255,255,.62);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 40px 80px -42px rgba(13,38,33,.55),inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .hero-slider{
+    position:relative;
+    aspect-ratio:4 / 5;
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--sage);
+    touch-action:pan-y;
+  }
+  .hero-slider:focus-visible{outline-offset:4px;}
+  .slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transform:scale(1.045);
+    transition:opacity .9s var(--ease-soft),transform 1.5s var(--ease-soft);
+    pointer-events:none;
+  }
+  .slide.is-active{
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+    z-index:1;
+  }
+  .slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .slider-arrow{
+    position:absolute;
+    top:50%;
+    z-index:3;
+    width:46px;
+    height:46px;
+    margin-top:-23px;
+    display:grid;
+    place-items:center;
+    padding:0;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.55);
+    background:rgba(244,241,234,.92);
+    color:var(--pine);
+    cursor:pointer;
+    box-shadow:0 10px 24px -12px rgba(13,38,33,.55);
+    transition:transform .45s var(--ease-soft),background-color .3s var(--ease-soft);
+  }
+  .slider-arrow.prev{left:14px;}
+  .slider-arrow.next{right:14px;}
+  .slider-arrow:hover{background:var(--white);}
+  .slider-arrow.prev:hover{transform:translateX(-2px);}
+  .slider-arrow.next:hover{transform:translateX(2px);}
+  .slider-arrow:active{transform:scale(.94);}
+  .slider-dots{
+    position:absolute;
+    left:50%;
+    bottom:12px;
+    z-index:3;
+    transform:translateX(-50%);
+    display:flex;
+    width:max-content;
+    padding:0 4px;
+    border-radius:999px;
+    background:rgba(13,38,33,.52);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .dot{
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    padding:0;
+    border:0;
+    background:none;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .dot span{
+    display:block;
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    background:rgba(244,241,234,.62);
+    transform:scale(.8);
+    transition:transform .5s var(--ease-soft),background-color .3s var(--ease-soft);
+  }
+  .dot:hover span{background:rgba(244,241,234,.9);}
+  .dot[aria-current="true"] span{
+    background:var(--white);
+    transform:scaleX(2.6) scaleY(1);
+  }
+  .hero-note{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    width:max-content;
+    max-width:100%;
+    margin:14px 0 0;
+    padding:14px 18px 14px 16px;
+    border-radius:16px;
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 22px 44px -28px rgba(13,38,33,.5);
+  }
+  .hero-note-mark{
+    width:9px;
+    height:9px;
+    flex:none;
+    margin-top:8px;
+    border-radius:50%;
+    background:var(--ember-bright);
+  }
+  .hero-note p{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    line-height:1.35;
+  }
+  .hero-note-quote{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-size:1.3rem;
+    letter-spacing:-.01em;
+    color:var(--pine);
+  }
+  .hero-note-sub{
+    font-size:.82rem;
+    color:var(--muted);
+    max-width:34ch;
+  }
+  @media (min-width:640px){
+    .hero-note{
+      margin:-24px 0 0 22px;
+      max-width:calc(100% - 22px);
+      width:max-content;
+      padding:16px 22px 16px 18px;
+    }
+  }
+  @media (min-width:960px){
+    .hero::before{display:block;}
+    .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(44px,5vw,76px);}
+    .hero-visual{justify-self:end;}
+  }
+
+  /* ---------- Trust bar ---------- */
+  .trust{
+    background:var(--pine);
+    color:var(--on-dark);
+    padding-block:clamp(26px,3.6vw,42px);
+  }
+  .trust-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+  }
+  .trust-item + .trust-item{
+    padding-top:16px;
+    border-top:1px solid var(--line-dark);
+  }
+  .trust-label{
+    display:block;
+    margin-bottom:5px;
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--on-dark-muted);
+  }
+  .trust-value{
+    font-size:clamp(1.02rem,1.5vw,1.24rem);
+    font-weight:500;
+    line-height:1.35;
+    letter-spacing:-.015em;
+    color:var(--on-dark);
+    text-wrap:pretty;
+  }
+  @media (min-width:880px){
+    .trust-grid{grid-template-columns:1fr 1.3fr 1.15fr;gap:0;}
+    .trust-item{padding:2px clamp(18px,2.6vw,36px);border-left:1px solid var(--line-dark);}
+    .trust-item:first-child{padding-left:0;border-left:0;}
+    .trust-item:last-child{padding-right:0;}
+    .trust-item + .trust-item{padding-top:2px;border-top:0;}
+  }
+
+  /* ---------- Services ---------- */
+  .services-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(32px,5vw,56px);
+  }
+  .services-intro h2{margin-bottom:18px;max-width:15ch;}
+  .services-intro .lede{max-width:44ch;}
+  .services-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .service{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:20px;
+    padding-block:26px;
+    border-top:1px solid var(--line-strong);
+  }
+  .service:last-child{border-bottom:1px solid var(--line-strong);}
+  .service-body h3{margin-bottom:7px;}
+  .service-body p{
+    color:var(--muted);
+    font-size:.975rem;
+    line-height:1.62;
+    max-width:60ch;
+  }
+  .service-figure{
+    padding:6px;
+    border-radius:18px;
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 26px 50px -34px rgba(13,38,33,.45);
+    max-width:340px;
+    width:100%;
+  }
+  .service-figure img{
+    width:100%;
+    height:auto;
+    border-radius:12px;
+  }
+  .service-figure figcaption{
+    padding:10px 8px 4px;
+    font-size:.8rem;
+    line-height:1.45;
+    color:var(--muted);
+  }
+  @media (min-width:620px) and (max-width:979px){
+    .service-figure{max-width:420px;}
+  }
+  @media (min-width:980px){
+    .services-layout{
+      grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);
+      gap:clamp(40px,6vw,96px);
+      align-items:start;
+    }
+    .services-intro{
+      position:sticky;
+      top:108px;
+    }
+    .service--feature{
+      grid-template-columns:minmax(0,1fr) minmax(0,290px);
+      gap:clamp(20px,2.6vw,36px);
+      align-items:center;
+    }
+    .service-figure{max-width:none;}
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(32px,5vw,60px);
+    align-items:center;
+  }
+  .about-figure{
+    max-width:520px;
+    width:100%;
+  }
+  .bezel{
+    padding:8px;
+    border-radius:var(--r-lg);
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 36px 70px -46px rgba(13,38,33,.55),inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .bezel img{
+    width:100%;
+    border-radius:calc(var(--r-lg) - 8px);
+  }
+  .bezel img.ratio-portrait{
+    aspect-ratio:4 / 5;
+    height:auto;
+    object-fit:cover;
+  }
+  .about-copy h2{margin-bottom:20px;max-width:15ch;}
+  .about-copy .lede{margin-bottom:16px;max-width:48ch;}
+  .about-copy > p:not(.lede){
+    color:var(--ink);
+    max-width:60ch;
+    margin-bottom:26px;
+  }
+  .pull{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-size:clamp(1.45rem,2.3vw,1.95rem);
+    line-height:1.22;
+    letter-spacing:-.012em;
+    color:var(--pine);
+    max-width:26ch;
+    text-wrap:balance;
+  }
+  @media (min-width:920px){
+    .about-grid{
+      grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+      gap:clamp(44px,6vw,92px);
+    }
+    .about-figure{max-width:none;}
+  }
+
+  /* ---------- Team ---------- */
+  .team-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(32px,5vw,56px);
+    align-items:center;
+  }
+  .team-figure{
+    max-width:460px;
+    width:100%;
+  }
+  .role{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin:16px 0 18px;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(184,58,30,.08);
+    border:1px solid rgba(184,58,30,.18);
+    color:var(--ember);
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    line-height:1.2;
+  }
+  .role::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--ember-bright);
+  }
+  .team-copy h2{margin-bottom:0;}
+  .team-copy .lede{max-width:50ch;margin-bottom:16px;}
+  .team-copy > p:not(.lede):not(.role){
+    color:var(--ink);
+    max-width:60ch;
+    margin-bottom:14px;
+  }
+  .team-copy .text-link{margin-top:8px;}
+  @media (min-width:920px){
+    .team-grid{
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+      gap:clamp(44px,6vw,96px);
+    }
+    .team-copy{grid-column:1;grid-row:1;}
+    .team-figure{
+      grid-column:2;
+      grid-row:1;
+      justify-self:end;
+      max-width:480px;
+    }
+  }
+
+  /* ---------- Athletes ---------- */
+  .athletes-head{
+    max-width:760px;
+    margin-bottom:clamp(32px,4.5vw,56px);
+  }
+  .athletes-head h2{margin-bottom:18px;max-width:16ch;}
+  .athletes-head .lede{max-width:52ch;}
+  .athletes-gallery{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  .athlete-shot{
+    padding:6px;
+    border-radius:20px;
+    background:rgba(244,241,234,.07);
+    border:1px solid rgba(244,241,234,.14);
+  }
+  .athlete-shot img{
+    width:100%;
+    aspect-ratio:4 / 3;
+    height:auto;
+    object-fit:cover;
+    border-radius:14px;
+  }
+  .athletes-cta{margin-top:clamp(28px,4vw,48px);}
+  @media (min-width:768px){
+    .athletes-gallery{
+      grid-template-columns:repeat(12,minmax(0,1fr));
+      gap:clamp(12px,1.6vw,22px);
+      align-items:start;
+    }
+    .athlete-shot img{aspect-ratio:3 / 4;}
+    .shot-1{grid-column:1 / span 5;}
+    .shot-2{grid-column:6 / span 4;margin-top:clamp(28px,5vw,72px);}
+    .shot-3{grid-column:10 / span 3;margin-top:clamp(56px,9vw,128px);}
+  }
+
+  /* ---------- Location ---------- */
+  .loc-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(28px,4vw,48px);
+    align-items:stretch;
+  }
+  .loc-info h2{margin-bottom:18px;max-width:13ch;}
+  .loc-address{
+    font-style:normal;
+    font-size:clamp(1.1rem,1.5vw,1.3rem);
+    font-weight:500;
+    line-height:1.45;
+    letter-spacing:-.015em;
+    color:var(--ink);
+    max-width:24ch;
+    margin-bottom:24px;
+  }
+  .hours{
+    margin:0 0 18px;
+    max-width:440px;
+    border-top:1px solid var(--line-strong);
+  }
+  .hours div{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:18px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .hours dt{
+    font-weight:500;
+    color:var(--ink);
+  }
+  .hours dd{
+    margin:0;
+    color:var(--muted);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .map-shell{
+    padding:8px;
+    border-radius:var(--r-lg);
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 36px 70px -46px rgba(13,38,33,.55);
+    display:flex;
+    min-height:360px;
+  }
+  .map-shell iframe{
+    width:100%;
+    min-height:344px;
+    height:100%;
+    flex:1;
+    border:0;
+    border-radius:calc(var(--r-lg) - 8px);
+    display:block;
+  }
+  @media (min-width:920px){
+    .loc-grid{
+      grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+      gap:clamp(36px,5vw,80px);
+    }
+    .map-shell{min-height:460px;}
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(24px,4vw,48px);
+    align-items:end;
+  }
+  .contact-head h2{margin-bottom:18px;}
+  .contact-head .lede{max-width:52ch;}
+  .contact-channels{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    border-top:1px solid var(--line-strong);
+    padding-top:20px;
+  }
+  .contact-channels li{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .channel-label{
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .contact-channels a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    font-size:clamp(1.05rem,1.5vw,1.25rem);
+    font-weight:600;
+    letter-spacing:-.015em;
+    color:var(--pine);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:5px;
+    text-decoration-color:rgba(18,51,44,.28);
+    overflow-wrap:anywhere;
+    transition:text-decoration-color .3s var(--ease-soft);
+  }
+  .contact-channels a:hover{text-decoration-color:var(--pine);}
+  .contact-note{
+    font-size:.85rem;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .booking-embed{
+    margin-top:clamp(28px,4vw,48px);
+    padding:clamp(8px,1.4vw,16px);
+    border-radius:var(--r-lg);
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 36px 70px -46px rgba(13,38,33,.5);
+  }
+  .booking-embed iframe{
+    width:100%;
+    height:750px;
+    border:0;
+    display:block;
+    border-radius:calc(var(--r-lg) - 10px);
+    background:var(--white);
+  }
+  @media (max-width:640px){
+    .booking-embed iframe{height:900px;}
+  }
+  @media (min-width:920px){
+    .contact-head{
+      grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+      gap:clamp(36px,5vw,80px);
+    }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    background:var(--pine-deep);
+    color:var(--on-dark-muted);
+    padding:clamp(56px,7vw,88px) 0 28px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(32px,4vw,48px);
+    padding-bottom:clamp(36px,5vw,56px);
+  }
+  .brand--footer{color:var(--on-dark);}
+  .brand--footer .brand-text span{color:var(--on-dark-muted);}
+  .brand--footer img{box-shadow:0 0 0 1px rgba(244,241,234,.14);}
+  .footer-brand p{
+    margin-top:18px;
+    font-size:.95rem;
+    line-height:1.6;
+    color:var(--on-dark-muted);
+    max-width:30ch;
+  }
+  .footer-col h3{
+    margin-bottom:12px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--on-dark-muted);
+  }
+  .footer-col ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .footer-col a,
+  .footer-col address{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    min-width:44px;
+    padding-block:4px;
+    font-size:.95rem;
+    line-height:1.45;
+    font-style:normal;
+    color:var(--on-dark);
+    text-decoration:none;
+    transition:color .3s var(--ease-soft);
+    overflow-wrap:anywhere;
+  }
+  .footer-col a:hover{color:var(--on-dark-accent);}
+  .footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:10px 24px;
+    padding-top:22px;
+    border-top:1px solid var(--line-dark);
+    font-size:.85rem;
+    color:var(--on-dark-muted);
+  }
+  .footer-tag{
+    font-family:var(--font-serif);
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--on-dark);
+  }
+  @media (min-width:640px){
+    .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (min-width:1000px){
+    .footer-grid{
+      grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.7fr);
+      gap:clamp(28px,3.5vw,56px);
+    }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      transition-delay:0ms !important;
+      scroll-behavior:auto !important;
+    }
+    .js .reveal{opacity:1;transform:none;}
+    .slide{transform:none;}
+    .btn:hover{transform:none;}
+    .slider-arrow.prev:hover,
+    .slider-arrow.next:hover{transform:none;}
+    .menu-link svg,
+    .text-link svg{transition:none;}
+  }
+</style>
 </head>
-<body>
-<!-- Placeholder. Freebuff will replace this with the rebuilt page. -->
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="brand" href="#top" aria-label="Lagutok Wellness Center, back to top">
+        <img src="assets/images/lagutok-images/logo-lagutok.jpg" alt="Lagutok Wellness Center logo" width="40" height="40">
+        <span class="brand-text">
+          <strong>Lagutok</strong>
+          <span>Wellness Center</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#athletes">Athletes</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+639622401658">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 4.2 9 3.7c.5-.1.9.2 1 .6l.9 2.6c.2.4 0 .9-.3 1.2L9.1 9.6a12.6 12.6 0 0 0 5.3 5.3l1.5-1.5c.3-.3.8-.5 1.2-.3l2.6.9c.4.1.7.5.6 1l-.5 2.4c-.1.5-.5.8-1 .8C10.4 18.8 5.2 13.6 5.8 5.2c0-.5.3-.9.8-1Z"/></svg>
+          0962 240 1658
+        </a>
+        <a class="icon-btn nav-phone-icon" href="tel:+639622401658" aria-label="Call Lagutok Wellness Center at 0962 240 1658">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 4.2 9 3.7c.5-.1.9.2 1 .6l.9 2.6c.2.4 0 .9-.3 1.2L9.1 9.6a12.6 12.6 0 0 0 5.3 5.3l1.5-1.5c.3-.3.8-.5 1.2-.3l2.6.9c.4.1.7.5.6 1l-.5 2.4c-.1.5-.5.8-1 .8C10.4 18.8 5.2 13.6 5.8 5.2c0-.5.3-.9.8-1Z"/></svg>
+        </a>
+        <a class="btn btn-sm nav-cta" href="#contact">
+          <span>Book an appointment</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a class="menu-link stagger" style="--i:0" href="#services">Services <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="menu-link stagger" style="--i:1" href="#about">About <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="menu-link stagger" style="--i:2" href="#team">Team <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="menu-link stagger" style="--i:3" href="#athletes">Athletes <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="menu-link stagger" style="--i:4" href="#location">Location <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="menu-link stagger" style="--i:5" href="#contact">Contact <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn stagger" style="--i:6" href="#contact">
+      <span>Book an appointment</span>
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="menu-foot-phone stagger" style="--i:7" href="tel:+639622401658">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 4.2 9 3.7c.5-.1.9.2 1 .6l.9 2.6c.2.4 0 .9-.3 1.2L9.1 9.6a12.6 12.6 0 0 0 5.3 5.3l1.5-1.5c.3-.3.8-.5 1.2-.3l2.6.9c.4.1.7.5.6 1l-.5 2.4c-.1.5-.5.8-1 .8C10.4 18.8 5.2 13.6 5.8 5.2c0-.5.3-.9.8-1Z"/></svg>
+      0962 240 1658
+    </a>
+    <p class="menu-foot-note stagger" style="--i:8">#69 Teodoro Palma Gil St, Obrero, Davao City<br>Monday to Saturday, 9:00 AM to 5:00 PM. Closed Sunday.</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="reveal">A calmer way back to <em class="em">moving well.</em></h1>
+          <p class="lede reveal" style="--delay:90ms">Chiropractic care, physiotherapy, and sports recovery in Obrero, Davao City — unhurried, one-on-one, and explained clearly before we begin.</p>
+          <a class="btn reveal" style="--delay:180ms" href="#contact">
+            <span>Book an appointment</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay:140ms">
+          <div class="slider-shell">
+            <div class="hero-slider" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Photos of care at Lagutok Wellness Center" tabindex="0">
+              <div class="slide is-active" aria-hidden="false">
+                <img src="assets/images/lagutok-images/hero-slide-1.jpg" alt="A physiotherapist in blue gloves guiding a client through a hands-on treatment session" width="720" height="1280" fetchpriority="high" decoding="async">
+              </div>
+              <div class="slide" aria-hidden="true">
+                <img src="assets/images/lagutok-images/hero-slide-2.jpg" alt="A client smiling while holding a block of ice during a cold-water immersion session" width="1536" height="2048" loading="lazy" decoding="async">
+              </div>
+              <div class="slide" aria-hidden="true">
+                <img src="assets/images/lagutok-images/hero-slide-3.jpg" alt="Cupping therapy in progress across a client's back" width="1536" height="2048" loading="lazy" decoding="async">
+              </div>
+              <div class="slide" aria-hidden="true">
+                <img src="assets/images/lagutok-images/hero-slide-4.jpg" alt="A client resting under red light therapy in a treatment room" width="1536" height="2048" loading="lazy" decoding="async">
+              </div>
+              <div class="slide" aria-hidden="true">
+                <img src="assets/images/lagutok-images/hero-slide-5.jpg" alt="A client relaxing inside the clinic's wooden sauna" width="1204" height="1728" loading="lazy" decoding="async">
+              </div>
+
+              <button class="slider-arrow prev" type="button" aria-label="Previous photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+              </button>
+              <button class="slider-arrow next" type="button" aria-label="Next photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+              </button>
+
+              <div class="slider-dots" role="group" aria-label="Choose a photo">
+                <button class="dot" type="button" data-index="0" aria-label="Show photo 1 of 5" aria-current="true"><span></span></button>
+                <button class="dot" type="button" data-index="1" aria-label="Show photo 2 of 5"><span></span></button>
+                <button class="dot" type="button" data-index="2" aria-label="Show photo 3 of 5"><span></span></button>
+                <button class="dot" type="button" data-index="3" aria-label="Show photo 4 of 5"><span></span></button>
+                <button class="dot" type="button" data-index="4" aria-label="Show photo 5 of 5"><span></span></button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-mark" aria-hidden="true"></span>
+            <p>
+              <span class="hero-note-quote">Feel good, better, faster.</span>
+              <span class="hero-note-sub">Education first — every plan is explained before treatment begins.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST BAR ============ -->
+  <section class="trust" aria-label="Clinic details">
+    <div class="wrap">
+      <div class="trust-grid">
+        <div class="trust-item reveal">
+          <span class="trust-label">Clinic</span>
+          <p class="trust-value">Lagutok Wellness Center</p>
+        </div>
+        <div class="trust-item reveal" style="--delay:80ms">
+          <span class="trust-label">Location</span>
+          <p class="trust-value">#69 Teodoro Palma Gil St, Obrero, Davao City</p>
+        </div>
+        <div class="trust-item reveal" style="--delay:160ms">
+          <span class="trust-label">Hours</span>
+          <p class="trust-value">Monday to Saturday, 9:00 AM to 5:00 PM. Closed Sunday.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="services-layout">
+        <div class="services-intro reveal">
+          <h2 id="services-title">Care shaped around what is <em class="em">causing the pain.</em></h2>
+          <p class="lede">Every treatment session starts with a clear explanation of what is happening in your body and why — before any hands-on work begins.</p>
+        </div>
+
+        <ol class="services-list">
+          <li class="service reveal">
+            <div class="service-body">
+              <h3>Osteopathic &amp; Chiropractic Adjustments</h3>
+              <p>Gentle, precise adjustments that ease pressure on irritated nerves and help stiff joints move freely again. We explain each movement before we begin, so nothing feels sudden.</p>
+            </div>
+          </li>
+
+          <li class="service reveal">
+            <div class="service-body">
+              <h3>Myofascial Release Massage</h3>
+              <p>Slow, focused pressure and cupping work through tight fascia and muscle knots. The aim is to release tension, support circulation, and leave you moving more comfortably.</p>
+            </div>
+          </li>
+
+          <li class="service reveal">
+            <div class="service-body">
+              <h3>Thermotherapy &amp; Hydrotherapy</h3>
+              <p>Guided heat, cold-water immersion, and sauna sessions that support tissue healing and help tired muscles settle. Each session is matched to how your body is responding.</p>
+            </div>
+          </li>
+
+          <li class="service reveal">
+            <div class="service-body">
+              <h3>Sports Recovery &amp; Injury Conditioning</h3>
+              <p>Structured care for training load and return from injury. Your physiotherapist builds a recovery plan around your sport, your training block, and the goals that matter to you.</p>
+            </div>
+          </li>
+
+          <li class="service service--feature reveal">
+            <div class="service-body">
+              <h3>Scoliosis &amp; Postural Correction</h3>
+              <p>Careful assessment and a plan for scoliosis, frozen shoulder, neck stiffness, and sciatica. We look at how you stand, sit, and move, then review progress at each treatment session.</p>
+            </div>
+            <figure class="service-figure">
+              <img src="assets/images/lagutok-images/postural-before-after.png" alt="Before and after photos of a client's back during postural correction care, with cupping marks visible after treatment" width="919" height="835" loading="lazy" decoding="async">
+              <figcaption>Before and after a course of postural correction care.</figcaption>
+            </figure>
+          </li>
+
+          <li class="service reveal">
+            <div class="service-body">
+              <h3>Electro-Acupuncture &amp; Dry Needling</h3>
+              <p>Fine filament needles, with a mild electrical current when helpful, are used to calm deep muscle tension and support the body's natural healing response. Often paired with cupping.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section band-sage" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure class="about-figure bezel reveal">
+          <img class="ratio-portrait" src="assets/images/lagutok-images/team-group.jpg" alt="Three members of the Lagutok Wellness Center care team in front of the clinic sign" width="912" height="1136" loading="lazy" decoding="async">
+        </figure>
+        <div class="about-copy reveal" style="--delay:100ms">
+          <h2 id="about-title">A clinic that takes the time to <em class="em">explain.</em></h2>
+          <p class="lede">Lagutok Wellness Center is an osteopathic and chiropractic wellness clinic in Obrero, Davao City. Our schedule stays unhurried, so every treatment session is one-on-one.</p>
+          <p>Before any hands-on work begins, your physiotherapist or chiropractor walks you through what is causing your pain, what the plan looks like, and what to expect along the way.</p>
+          <blockquote class="pull">“Feel good, better, faster” is not a slogan we work around. It is the order we work in.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="team-grid">
+        <figure class="team-figure bezel reveal">
+          <img class="ratio-portrait" src="assets/images/lagutok-images/dr-john-lee.jpg" alt="Dr. John Lee, Lead Chiropractic Doctor, standing beside the Lagutok Wellness Center sign" width="864" height="1152" loading="lazy" decoding="async">
+        </figure>
+        <div class="team-copy reveal" style="--delay:100ms">
+          <h2 id="team-title">Meet <em class="em">Dr. John Lee.</em></h2>
+          <p class="role">Lead Chiropractic Doctor</p>
+          <p class="lede">Dr. John Lee is the Lead Chiropractic Doctor at Lagutok Wellness Center. He works alongside the clinic's physiotherapists and PTs, and takes time to explain each finding in plain language before any treatment begins.</p>
+          <p>If you are not sure where to start, book an assessment. Dr. Lee and the physiotherapy team will help you understand what your body is telling you and which treatment session makes sense for you.</p>
+          <a class="text-link" href="#contact">Book an appointment
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATHLETES ============ -->
+  <section class="section band-dark" id="athletes" aria-labelledby="athletes-title">
+    <div class="wrap">
+      <div class="athletes-head reveal">
+        <h2 id="athletes-title">Care for training days and <em class="em">the days after.</em></h2>
+        <p class="lede">Sports recovery and injury conditioning at Lagutok supports athletes at every level, helping you manage training load, recover from hard sessions, and return to your sport with a clear plan.</p>
+      </div>
+
+      <div class="athletes-gallery">
+        <figure class="athlete-shot shot-1 reveal">
+          <img src="assets/images/lagutok-images/athlete-training.jpg" alt="Two athletes standing together in front of the Lagutok Wellness Center wall sign" width="1536" height="2048" loading="lazy" decoding="async">
+        </figure>
+        <figure class="athlete-shot shot-2 reveal" style="--delay:100ms">
+          <img src="assets/images/lagutok-images/athlete-recovery-1.jpg" alt="An athlete in a Community Hoops shirt and a clinic team member beside the Lagutok Wellness Center sign" width="1536" height="2048" loading="lazy" decoding="async">
+        </figure>
+        <figure class="athlete-shot shot-3 reveal" style="--delay:180ms">
+          <img src="assets/images/lagutok-images/athlete-recovery-2.jpg" alt="Athletes and the Lagutok care team gathered for a group photo in the clinic" width="912" height="1136" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+      <div class="athletes-cta reveal">
+        <a class="btn" href="#contact">
+          <span>Book an appointment</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION ============ -->
+  <section class="section" id="location" aria-labelledby="location-title">
+    <div class="wrap">
+      <div class="loc-grid">
+        <div class="loc-info reveal">
+          <h2 id="location-title">Find us in <em class="em">Obrero.</em></h2>
+          <address class="loc-address">
+            #69 Teodoro Palma Gil St,<br>Obrero, Davao City
+          </address>
+          <dl class="hours">
+            <div>
+              <dt>Monday to Saturday</dt>
+              <dd>9:00 AM to 5:00 PM</dd>
+            </div>
+            <div>
+              <dt>Sunday</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+          <a class="text-link" href="https://www.google.com/maps/place/Lagutok+Wellness+Center/@7.0838234,125.6166862,17z/data=!4m6!3m5!1s0x32f96c3ade1aefb1:0xf870fd7762de94b2!8m2!3d7.0841801!4d125.6168901!16s%2Fg%2F11cs28khqd?hl=en-US&amp;entry=ttu" target="_blank" rel="noopener">Get directions on Google Maps
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <div class="map-shell reveal" style="--delay:100ms">
+          <iframe src="https://www.google.com/maps?q=Lagutok+Wellness+Center,+Obrero,+Davao+City&amp;ll=7.0841801,125.6168901&amp;z=17&amp;output=embed" title="Google Map showing Lagutok Wellness Center at #69 Teodoro Palma Gil St, Obrero, Davao City" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section band-sage" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-head">
+        <div class="reveal">
+          <h2 id="contact-title">Book your <em class="em">visit.</em></h2>
+          <p class="lede">Pick a time that works for you in the calendar below. If you would rather talk first, call or email us and we will help you find the right treatment session.</p>
+        </div>
+        <ul class="contact-channels reveal" style="--delay:100ms">
+          <li>
+            <span class="channel-label">Phone</span>
+            <a href="tel:+639622401658">0962 240 1658</a>
+          </li>
+          <li>
+            <span class="channel-label">Email</span>
+            <a href="mailto:advancechirowellness@gmail.com">advancechirowellness@gmail.com</a>
+          </li>
+          <li>
+            <p class="contact-note">Monday to Saturday, 9:00 AM to 5:00 PM. Closed Sunday.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="booking-embed reveal">
+        <iframe src="https://api.leadconnectorhq.com/booking/lagutok-wellness-center-d88vvr7y9bp" style="width:100%;border:none;overflow:auto;" scrolling="yes" id="lagutok-booking-widget" title="Booking calendar for Lagutok Wellness Center"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="Lagutok Wellness Center, back to top">
+          <img src="assets/images/lagutok-images/logo-lagutok.jpg" alt="Lagutok Wellness Center logo" width="40" height="40" loading="lazy">
+          <span class="brand-text">
+            <strong>Lagutok</strong>
+            <span>Wellness Center</span>
+          </span>
+        </a>
+        <p>Osteopathic and chiropractic care in Obrero, Davao City.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#athletes">Athletes</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Visit</h3>
+        <ul>
+          <li><address>#69 Teodoro Palma Gil St, Obrero, Davao City</address></li>
+          <li><a href="tel:+639622401658">0962 240 1658</a></li>
+          <li><a href="mailto:advancechirowellness@gmail.com">advancechirowellness@gmail.com</a></li>
+          <li><a href="#contact">Book an appointment</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/TheCrackDealer" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/drjohnlee.dc.domtp" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@lagutokwellnesscenter" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@DrJohnLeeDC" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Lagutok Wellness Center. All rights reserved.</p>
+      <p class="footer-tag">Feel good, better, faster.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------- Hero slideshow ---------- */
+  var slider = document.getElementById('heroSlider');
+  if (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.slide'));
+    var dots = Array.prototype.slice.call(slider.querySelectorAll('.dot'));
+    var prevBtn = slider.querySelector('.slider-arrow.prev');
+    var nextBtn = slider.querySelector('.slider-arrow.next');
+    var current = 0;
+    var timer = null;
+    var paused = false;
+    var inView = true;
+
+    var render = function () {
+      slides.forEach(function (s, i) {
+        var active = i === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      dots.forEach(function (d, i) {
+        if (i === current) { d.setAttribute('aria-current', 'true'); }
+        else { d.removeAttribute('aria-current'); }
+      });
+    };
+    var goTo = function (i) {
+      current = (i + slides.length) % slides.length;
+      render();
+    };
+    var next = function () { goTo(current + 1); };
+    var prev = function () { goTo(current - 1); };
+    var stop = function () {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    };
+    var start = function () {
+      stop();
+      if (reduceMotion.matches || paused || !inView || document.hidden) { return; }
+      timer = window.setInterval(next, 6000);
+    };
+    var manual = function (fn) { fn(); start(); };
+
+    if (nextBtn) { nextBtn.addEventListener('click', function () { manual(next); }); }
+    if (prevBtn) { prevBtn.addEventListener('click', function () { manual(prev); }); }
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        manual(function () { goTo(parseInt(dot.getAttribute('data-index'), 10)); });
+      });
+    });
+
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); manual(next); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); manual(prev); }
+    });
+
+    /* Swipe */
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+    slider.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      tracking = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    slider.addEventListener('touchend', function (e) {
+      if (!tracking) { return; }
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) { manual(next); } else { manual(prev); }
+      }
+    }, { passive: true });
+
+    var pause = function () { paused = true; stop(); };
+    var resume = function () { paused = false; start(); };
+    slider.addEventListener('mouseenter', pause);
+    slider.addEventListener('mouseleave', resume);
+    slider.addEventListener('focusin', pause);
+    slider.addEventListener('focusout', function (e) {
+      if (!slider.contains(e.relatedTarget)) { resume(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) { start(); } else { stop(); }
+      }, { threshold: 0.2 }).observe(slider);
+    }
+    if (reduceMotion.addEventListener) {
+      reduceMotion.addEventListener('change', function () {
+        if (reduceMotion.matches) { stop(); } else { start(); }
+      });
+    }
+
+    render();
+    start();
+  }
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+    var isOpen = false;
+    var desktopQuery = window.matchMedia('(min-width: 1180px)');
+
+    var setOpen = function (open) {
+      isOpen = open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', open);
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      document.body.classList.toggle('menu-open', open);
+      if (open) {
+        window.setTimeout(function () { if (links[0]) { links[0].focus(); } }, 80);
+      }
+    };
+
+    toggle.addEventListener('click', function () {
+      var open = !isOpen;
+      setOpen(open);
+      if (!open) { toggle.focus(); }
+    });
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll('.site-header a')).forEach(function (a) {
+      a.addEventListener('click', function () { if (isOpen) { setOpen(false); } });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    menu.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !isOpen) { return; }
+      var focusables = [toggle].concat(links);
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    var handleDesktop = function () { if (desktopQuery.matches && isOpen) { setOpen(false); } };
+    if (desktopQuery.addEventListener) { desktopQuery.addEventListener('change', handleDesktop); }
+    else if (desktopQuery.addListener) { desktopQuery.addListener(handleDesktop); }
+  }
+})();
+</script>
 </body>
 </html>
