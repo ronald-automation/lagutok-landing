@@ -1,0 +1,761 @@
+<!-- ============================================================
+  LAGUTOK WELLNESS CENTER — Website Page
+  Paste into GoHighLevel via a Custom HTML / Code element,
+  or as the body of a full Custom Page. See notes at bottom
+  of this file for exact GHL integration steps.
+============================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagutok Wellness Center — Feel Good, Better, Faster</title>
+
+<!-- IMAGE SLOT — SITE LOGO / PROFILE PICTURE (browser tab icon)
+     Replace the href below (the part in quotes after href=) with your
+     uploaded logo/profile picture's URL from GHL's Media Library.
+     Use a square image, ideally 512x512px, PNG with a transparent or
+     solid background. This is the small icon shown in the browser
+     tab and when the page link is shared. -->
+<link rel="icon" type="image/png" href="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007b4d207ff9df36785.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ember:#D8402C;
+    --ember-dark:#A82D1E;
+    --charcoal:#2B2E33;
+    --wood:#C79A5F;
+    --ivory:#FAF7F1;
+    --sand:#F0E8D8;
+    --ink:#33363B;
+    --line:#E3D9C6;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;width:100%;}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+  body{
+    font-family:'Public Sans', sans-serif;
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.6;
+    width:100%;
+    min-height:100vh;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--charcoal);
+    margin:0 0 .5em;
+    line-height:1.15;
+  }
+  p{margin:0 0 1em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  /* ---------- true edge-to-edge fix ----------
+     GoHighLevel often nests page content inside its own fixed-width
+     "container" (a Site/Page width setting, or a boxed Row/Section),
+     which is what was causing the side gaps in desktop mode even
+     though every element in this file is already width:100%. The
+     rule below forces the full-width bands (header, each section,
+     the trust bar, footer) to break out of whatever wrapper GHL puts
+     around them and stretch to the *true* browser width, no matter
+     how that outer container is set. Leave this rule as-is. */
+  header, section, footer, .trust{
+    width:100vw;
+    margin-left:calc(50% - 50vw);
+    margin-right:calc(50% - 50vw);
+  }
+  /* The inner content column still centers itself and caps its own
+     width so text/photos don't stretch edge-to-edge on huge monitors. */
+  .wrap{max-width:1320px;margin:0 auto;padding:0 24px;width:100%;}
+  @media(max-width:600px){.wrap{padding:0 18px;}}
+  .btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:var(--radius);
+    font-weight:600;
+    text-decoration:none;
+    font-size:15px;
+    transition:transform .15s ease, background .15s ease;
+    border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--ember);color:#fff;}
+  .btn-primary:hover{background:var(--ember-dark);}
+  .btn-ghost{background:transparent;color:var(--charcoal);border-color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal);color:#fff;}
+  .btn-light{background:#fff;color:var(--charcoal);}
+
+  /* ---------- spine motif: recurring dotted vertical line from the logo ---------- */
+  .spine{
+    width:6px;
+    background-image:radial-gradient(circle, var(--ember) 2.5px, transparent 2.6px);
+    background-size:6px 16px;
+    background-repeat:repeat-y;
+    flex:none;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,247,241,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--charcoal);text-decoration:none;}
+  /* Logo badge — sized to the image, not cropped into a tiny circle,
+     so an uploaded logo shows large and clear in the header. */
+  .logo .mark{width:auto;height:52px;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:visible;}
+  .logo .mark svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;}
+  .logo .mark img{height:100%;width:auto;max-width:none;object-fit:contain;padding:0;}
+  @media(max-width:860px){.logo .mark{height:42px;}}
+  nav{display:flex;gap:28px;align-items:center;}
+  nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink);}
+  nav a:hover{color:var(--ember);}
+  .header-cta{display:flex;align-items:center;gap:16px;}
+  .phone-link{font-weight:600;font-size:14.5px;white-space:nowrap;}
+  .nav-toggle{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--charcoal);}
+
+  @media(max-width:860px){
+    nav{display:none;}
+    .nav-toggle{display:block;}
+    .header-cta .btn{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 0;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+  .hero h1{font-size:44px;max-width:11.5ch;}
+  .hero .lede{font-size:17.5px;max-width:46ch;color:var(--ink);}
+  .hero-ctas{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;}
+  .hero-photo{position:relative;}
+  .hero-photo .frame{
+    aspect-ratio:4/5;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--sand);
+  }
+  .hero-photo .frame img{width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- hero slideshow (5 photos, arrows + swipe) ---------- */
+  .hero-slider{position:relative;touch-action:pan-y;}
+  .hero-slider .slide{
+    position:absolute;inset:0;opacity:0;pointer-events:none;
+    transition:opacity .5s ease;
+  }
+  .hero-slider .slide img{width:100%;height:100%;object-fit:cover;}
+  .hero-slider .slide.is-active{opacity:1;pointer-events:auto;position:relative;}
+  .slider-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;border:none;
+    background:rgba(255,255,255,.85);color:var(--charcoal);
+    font-size:22px;line-height:1;cursor:pointer;z-index:5;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.18);transition:background .15s ease;
+  }
+  .slider-arrow:hover{background:#fff;}
+  .slider-arrow.prev{left:12px;}
+  .slider-arrow.next{right:12px;}
+  .slider-dots{
+    position:absolute;bottom:14px;left:0;right:0;z-index:5;
+    display:flex;justify-content:center;gap:8px;
+  }
+  .slider-dots .dot{
+    width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);
+    cursor:pointer;transition:background .15s ease,transform .15s ease;
+  }
+  .slider-dots .dot.is-active{background:#fff;transform:scale(1.25);}
+  .hero-photo .badge{
+    position:absolute;left:-18px;bottom:32px;
+    background:var(--charcoal);color:#fff;
+    padding:16px 20px;border-radius:var(--radius);
+    display:flex;gap:14px;align-items:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.18);
+  }
+  .hero-photo .badge .num{font-family:'Fraunces',serif;font-size:26px;color:var(--wood);}
+  .hero-photo .badge .lbl{font-size:12.5px;line-height:1.3;max-width:14ch;}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .hero-photo{order:-1;}
+    .hero-photo .badge{left:14px;}
+  }
+
+  /* ---------- trust bar ---------- */
+  .trust{background:var(--charcoal);color:#fff;padding:26px 0;margin-top:56px;}
+  .trust-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:22px;}
+  .trust-item{display:flex;align-items:center;gap:14px;}
+  .trust-item .n{font-family:'Fraunces',serif;font-size:24px;color:var(--wood);}
+  .trust-item .t{font-size:13px;opacity:.85;max-width:16ch;}
+  .divider-dot{width:6px;height:6px;border-radius:50%;background:var(--ember);}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:60ch;margin-bottom:44px;}
+  .section-head h2{font-size:32px;}
+  .alt{background:var(--sand);}
+
+  /* ---------- services ---------- */
+  .services-layout{display:flex;gap:36px;}
+  .services-list{flex:1;display:flex;flex-direction:column;}
+  .service-row{display:flex;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);}
+  .service-row:first-child{padding-top:0;}
+  .service-icon{
+    width:46px;height:46px;border-radius:50%;flex:none;
+    background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .service-icon svg{width:22px;height:22px;stroke:var(--ember);fill:none;stroke-width:1.8;}
+  .service-row h3{font-size:18px;margin-bottom:4px;}
+  .service-row p{font-size:14.5px;margin:0;color:#54575d;}
+
+  /* ---------- about / education first ---------- */
+  .about-grid{display:flex;gap:40px;align-items:stretch;}
+  .about-photo{flex:0 0 42%;border-radius:var(--radius);overflow:hidden;background:var(--sand);}
+  .about-photo img{width:100%;height:100%;object-fit:cover;}
+  .about-copy{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  .pull{
+    font-family:'Fraunces',serif;font-size:23px;font-weight:500;
+    color:var(--charcoal);border-left:3px solid var(--ember);
+    padding-left:20px;margin:20px 0;
+  }
+  @media(max-width:860px){.about-grid{flex-direction:column;} .about-photo{aspect-ratio:16/10;}}
+
+  /* ---------- team ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:760px;}
+  .team-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);}
+  .team-card .ph{aspect-ratio:4/5;background:var(--sand);overflow:hidden;}
+  .team-card .ph img{width:100%;height:100%;object-fit:cover;}
+  .team-card .info{padding:18px 20px;}
+  .team-card h3{font-size:17px;margin-bottom:2px;}
+  .team-card .role{font-size:13px;color:var(--ember);font-weight:600;}
+  @media(max-width:600px){.team-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}}
+
+  /* ---------- testimonials ---------- */
+  .testi-scroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory;}
+  .testi-card{
+    scroll-snap-align:start;flex:0 0 320px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .stars{color:var(--wood);font-size:14px;margin-bottom:12px;letter-spacing:2px;}
+  .testi-card p{font-size:14.5px;color:var(--ink);flex:1;}
+  .testi-name{font-weight:600;font-size:14px;margin-top:10px;color:var(--charcoal);}
+
+  /* ---------- offer ---------- */
+  .offer{
+    background:var(--ember);color:#fff;border-radius:var(--radius);
+    padding:48px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  }
+  .offer h2{color:#fff;font-size:28px;margin-bottom:8px;}
+  .offer p{color:rgba(255,255,255,.9);margin:0;max-width:44ch;}
+
+  /* ---------- location / contact ---------- */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .loc-map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--sand);}
+  .loc-map iframe{width:100%;height:100%;border:0;min-height:340px;}
+  .hours-list{list-style:none;padding:0;margin:18px 0 26px;}
+  .hours-list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  form.contact-form{display:flex;flex-direction:column;gap:12px;}
+  form.contact-form input,
+  form.contact-form textarea{
+    padding:13px 14px;border:1px solid var(--line);border-radius:var(--radius);
+    font-family:inherit;font-size:14.5px;background:#fff;
+  }
+  /* ---------- booking calendar embed ---------- */
+  .booking-embed{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .booking-embed iframe{width:100%;height:750px;border:none;display:block;}
+  @media(max-width:600px){.booking-embed iframe{height:900px;}}
+  @media(max-width:860px){.loc-grid{grid-template-columns:1fr;}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--charcoal);color:#e9e6df;padding:56px 0 26px;}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:36px;}
+  .foot-logo{font-family:'Fraunces',serif;font-size:20px;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .foot-logo img{height:32px;width:auto;object-fit:contain;}
+  .foot-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--wood);margin-bottom:12px;}
+  .foot-col a{display:block;font-size:14px;color:#cfcbc2;text-decoration:none;margin-bottom:8px;}
+  .foot-col a:hover{color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px;color:#a9a59d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* fade-in on load, single orchestrated pass */
+  .fade-up{opacity:0;transform:translateY(16px);animation:fadeUp .7s ease forwards;}
+  @keyframes fadeUp{to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap header-row">
+    <a href="#" class="logo">
+      <span class="mark">
+        <!-- IMAGE SLOT — HEADER LOGO
+             Replace the src below (the part in quotes after src=) with
+             your uploaded logo's URL from GHL's Media Library. A square
+             or circular logo, at least 120x120px, transparent-background
+             PNG, looks best inside this round badge. -->
+        <img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007b4d207ff9df36785.jpg" alt="Lagutok Wellness Center logo">
+      </span>
+      Lagutok
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="tel:+639622401658" class="phone-link">📞 0962 240 1658</a>
+      <a href="#contact" class="btn btn-primary">Book Now</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="fade-up">
+      <h1>Restore your body's natural balance.</h1>
+      <p class="lede">Osteopathic and chiropractic care, myofascial release, and recovery therapy for chronic pain and postural issues — plus dedicated sports recovery care to help athletes bounce back faster from intense training, right in the heart of Davao City.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Book Your Assessment</a>
+        <a href="#services" class="btn btn-ghost">Explore Our Care</a>
+      </div>
+    </div>
+    <div class="hero-photo fade-up">
+      <!-- ================================================
+        IMAGE SLOT — HERO SLIDESHOW (5 images)
+        Replace each src below with your own uploaded photo
+        via GHL's Media Library (Sites > Media). Keep all 5
+        images the same aspect ratio (portrait, ~4:5) for a
+        clean transition. Reorder, add, or remove <div class="slide">
+        blocks to change how many photos are in the rotation —
+        just keep the JS "slides.length" logic untouched below.
+      ================================================= -->
+      <div class="frame hero-slider" id="heroSlider">
+        <div class="slide is-active"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8c0ae7ef452865afaf794.jpg" alt="Lagutok Wellness Center treatment room"></div>
+        <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007c13d4373c2b984aa.jpg" alt="Lagutok Wellness Center treatment"></div>
+        <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b00bb4d207ff9df367b7.jpg" alt="Lagutok Wellness Center treatment"></div>
+        <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007b4d207ff9df36787.jpg" alt="Lagutok Wellness Center treatment"></div>
+        <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b0095597aeb9d7d7c298.jpg" alt="Lagutok Wellness Center treatment"></div>
+
+        <button class="slider-arrow prev" id="heroPrev" aria-label="Previous photo">&#8249;</button>
+        <button class="slider-arrow next" id="heroNext" aria-label="Next photo">&#8250;</button>
+
+        <div class="slider-dots" id="heroDots">
+          <span class="dot is-active" data-i="0"></span>
+          <span class="dot" data-i="1"></span>
+          <span class="dot" data-i="2"></span>
+          <span class="dot" data-i="3"></span>
+          <span class="dot" data-i="4"></span>
+        </div>
+      </div>
+      <div class="badge">
+        <span class="num">By Appt.</span>
+        <span class="lbl">Only — unhurried, personalized care every visit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust">
+  <div class="wrap trust-row">
+    <div class="trust-item"><span class="n">Education</span><span class="t">First — every plan is explained before treatment</span></div>
+    <div class="divider-dot"></div>
+    <div class="trust-item"><span class="n">1:1</span><span class="t">Dedicated, appointment-only sessions</span></div>
+    <div class="divider-dot"></div>
+    <div class="trust-item"><span class="n">Davao</span><span class="t">City's structural wellness clinic</span></div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Care built around what's actually causing the pain.</h2>
+      <p>Every treatment plan starts with a clear explanation of your condition — not a quick adjustment and a goodbye.</p>
+    </div>
+    <div class="services-layout">
+      <div class="spine"></div>
+      <div class="services-list">
+        <div class="service-row">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5c0 2 4 2 4 5s-4 3-4 6"/></svg></div>
+          <div><h3>Osteopathic &amp; Chiropractic Adjustments</h3><p>Precise, gentle structural alignment to relieve nerve pressure, restore mobility, and reduce pain at the source.</p></div>
+        </div>
+        <div class="service-row">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <div><h3>Myofascial Release Massage</h3><p>Deep tissue and cupping techniques that break down muscle knots, improve circulation, and release tight fascia.</p></div>
+        </div>
+        <div class="service-row">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 3v10a6 6 0 0012 0V3M6 3h12"/></svg></div>
+          <div><h3>Thermotherapy &amp; Hydrotherapy</h3><p>Guided heat and cold-immersion sessions that accelerate tissue healing and speed up muscle recovery.</p></div>
+        </div>
+        <div class="service-row">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 20l6-10 4 6 6-11"/></svg></div>
+          <div><h3>Sports Recovery &amp; Injury Conditioning</h3><p>Targeted recovery programs for athletes managing training load, injury return, and performance upkeep.</p></div>
+        </div>
+        <div class="service-row">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 6h6M9 18h6"/></svg></div>
+          <div><h3>Scoliosis &amp; Postural Correction</h3><p>Structural assessment and correction plans for scoliosis, frozen shoulder, neck stiffness, and chronic sciatica.</p></div>
+        </div>
+        <div class="service-row" style="border-bottom:none;">
+          <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M7 4v4M12 3v6M17 4v4M7 8l1 12M17 8l-1 12M12 9l0 11"/></svg></div>
+          <div><h3>Electro-Acupuncture &amp; Dry Needling</h3><p>Thin filament needles connected to a mild electrical current, often paired with cupping, to stimulate deep tissue and nerve pathways and speed up recovery.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / EDUCATION FIRST ============ -->
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <!-- Replace with: "Before/After – Edited" -->
+      <img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007b4d207ff9df36786.png" alt="Postural correction before and after">
+    </div>
+    <div class="about-copy">
+      <h2>The Lagutok difference: education first.</h2>
+      <p>We don't believe in quick, temporary fixes. Every journey begins with a full breakdown of your condition — what's causing it, why it's happening, and what the plan looks like — before any physical treatment starts.</p>
+      <p class="pull">"Feel good, better, faster" isn't a slogan we adjust around. It's the order we actually work in.</p>
+      <a href="#contact" class="btn btn-primary" style="width:fit-content;">Start With an Assessment</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ============ TRUSTED BY ATHLETES ============ -->
+<section id="athletes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Trusted by Athletes.</h2>
+      <p>Athletes from every background trust us to support their training. Our recovery care is built for anyone pushing their limits — helping you train harder, recover faster, and stay off the sidelines.</p>
+    </div>
+    <div class="hero-grid">
+      <div class="fade-up">
+        <div class="sport-tags">
+          <p class="sport-line">For athletes of all disciplines &bull; Everyday competitors &bull; Weekend warriors</p>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:26px;width:fit-content;">Book a Recovery Session</a>
+      </div>
+      <div class="hero-photo fade-up">
+        <!-- ================================================
+          IMAGE SLOT — ATHLETES SLIDESHOW (3 images)
+          Replace each src below with your own uploaded photo via
+          GHL's Media Library (Sites > Media). Keep all 3 images the
+          same aspect ratio (portrait, ~4:5) for a clean transition.
+          Action shots of athletes training, racing, or in a
+          recovery session work best. Tapping the arrows (or
+          swiping on a touchscreen) cycles through them.
+        ================================================= -->
+        <div class="frame hero-slider" id="athleteSlider">
+          <div class="slide is-active"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007be703c7b301b2dcb.jpg" alt="Athlete training with Lagutok Wellness Center"></div>
+          <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8c3b2b4d207ff9df46910.jpg" alt="Athlete recovery session at Lagutok Wellness Center"></div>
+          <div class="slide"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8c3b25597aeb9d7d8c356.jpg" alt="Athlete recovery session at Lagutok Wellness Center"></div>
+ 
+          <button class="slider-arrow prev" aria-label="Previous photo">&#8249;</button>
+          <button class="slider-arrow next" aria-label="Next photo">&#8250;</button>
+ 
+          <div class="slider-dots">
+            <span class="dot is-active" data-i="0"></span>
+            <span class="dot" data-i="1"></span>
+            <span class="dot" data-i="2"></span>
+          </div>
+        </div>
+        <div class="badge">
+          <span class="num">1:1</span>
+          <span class="lbl">Recovery plans built around your training block</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Meet your care team.</h2>
+      <p>Licensed practitioners who take the time to explain, not just treat.</p>
+    </div>
+    <div class="team-grid">
+      <!-- IMAGE SLOT — Dr. John Lee's individual photo -->
+      <div class="team-card">
+        <div class="ph"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8ba665597aeb9d7d84753.jpg" alt="Dr. John Lee"></div>
+        <div class="info"><h3>Dr. John Lee</h3><span class="role">Lead Chiropractic Doctor</span></div>
+      </div>
+      <!-- IMAGE SLOT — group photo of the full staff/practitioner team -->
+      <div class="team-card">
+        <div class="ph"><img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b8b95597aeb9d7d83519.jpg" alt="Lagutok Wellness Center staff and practitioners"></div>
+        <div class="info"><h3>Our Team</h3><span class="role">Staff &amp; Practitioners</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What clients are saying.</h2>
+    </div>
+    <div class="testi-scroll">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Explained everything clearly and the pricing was fair. The team was attentive and the facility was clean — treated us with genuine care from start to finish.</p>
+        <div class="testi-name">Yvonne V.</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Everyone was kind and easy to talk to, which made the whole experience comfortable instead of awkward. It's really helped as I prepare for my upcoming race.</p>
+        <div class="testi-name">Ciele</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>An excellent wellness center — the Doc knows his craft and will get to the root of whatever's bothering you. Friendly, helpful staff throughout.</p>
+        <div class="testi-name">David W.</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Best chiropractic care I've had. Came in with nerve pain from a herniated disc after long-haul travel — one session of dry needling and manipulation and the pain was gone within two days.</p>
+        <div class="testi-name">Lukas B.</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>My back and lumbar pain were properly assessed and evaluated. Every step of the treatment was clearly explained beforehand — a genuinely pleasant experience.</p>
+        <div class="testi-name">Vanessa Ruth C.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFER ============ -->
+<section>
+  <div class="wrap">
+    <div class="offer">
+      <div>
+        <h2>New here? Start with a full structural assessment.</h2>
+        <p>Limited slots available each week for first-time clients — book now to secure your preferred time.</p>
+      </div>
+      <a href="#contact" class="btn btn-light">Claim Your Slot</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION / CONTACT ============ -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Visit us in Davao City.</h2>
+      <p>By appointment only, so every client gets unhurried, one-on-one care.</p>
+    </div>
+    <div class="loc-grid">
+      <div>
+        <div class="loc-map">
+          <!-- Embed now points at the exact Lagutok Wellness Center pin
+               (lat 7.0841801, lng 125.6168901) instead of the general
+               street address, so it drops one clean marker on the
+               clinic itself — not a cluster of nearby, unrelated shops.
+               For the official Google embed instead (identical result,
+               Google's own generated code): open Google Maps > search
+               "Lagutok Wellness Center" > Share > Embed a map > copy
+               the <iframe> src and paste it here in place of the one
+               below. -->
+          <iframe src="https://www.google.com/maps?q=Lagutok+Wellness+Center,+Obrero,+Davao+City&ll=7.0841801,125.6168901&z=17&output=embed" loading="lazy"></iframe>
+        </div>
+        <p style="font-size:14.5px;margin:16px 0 4px;">
+          #69 Teodoro Palma Gil St, Obrero, Davao City, Davao del Sur<br>
+          (in front of Obrero Suites &amp; Convenience Store)<br>
+          Davao City, Philippines, 8000
+        </p>
+        <p style="margin:0 0 18px;">
+          <a href="https://www.google.com/maps/place/Lagutok+Wellness+Center/@7.0838234,125.6166862,17z/data=!4m6!3m5!1s0x32f96c3ade1aefb1:0xf870fd7762de94b2!8m2!3d7.0841801!4d125.6168901!16s%2Fg%2F11cs28khqd?hl=en-US&entry=ttu" target="_blank" rel="noopener" style="color:var(--ember);font-weight:600;font-size:14.5px;text-decoration:none;">Get Directions on Google Maps →</a>
+        </p>
+        <ul class="hours-list">
+          <li><span>Monday – Saturday</span><span>9:00 AM – 5:00 PM</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <!-- ================================================
+          BOOKING CALENDAR EMBED
+          This loads your live GoHighLevel booking calendar directly
+          on the page, so clients pick a date/time and enter their
+          info without leaving or clicking through anywhere else.
+
+          For the best result (auto-resizing height, zero scrollbars),
+          get the OFFICIAL embed code instead of this fallback: in GHL
+          go to Calendars > select "Lagutok Wellness Center" > Embed >
+          Website, copy that code, and paste it in place of the
+          <iframe> + <script> below — it should look nearly identical
+          but size itself perfectly for your exact calendar setup.
+        ================================================= -->
+        <div class="booking-embed">
+          <h3 style="margin-bottom:14px;">Book Your Appointment</h3>
+          <iframe
+            src="https://api.leadconnectorhq.com/booking/lagutok-wellness-center-d88vvr7y9bp"
+            style="width:100%;border:none;overflow:auto;"
+            scrolling="yes"
+            id="lagutok-booking-widget">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <!-- IMAGE SLOT — FOOTER LOGO
+               Replace the src below (the part in quotes after src=)
+               with your uploaded logo's URL from GHL's Media Library.
+               A light/white-colored version of the logo works best
+               against this dark footer background. -->
+          <img src="https://assets.cdn.filesafe.space/SktCCbUpA364gWFtUuo7/media/6ab8b007b4d207ff9df36785.jpg" alt="Lagutok Wellness Center logo">
+          Lagutok Wellness Center
+        </div>
+        <p style="color:#a9a59d;font-size:14px;max-width:32ch;">Osteopathic &amp; chiropractic care in Davao City. Feel good, better, faster.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#testimonials">Testimonials</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+639622401658">0962 240 1658</a>
+        <a href="mailto:advancechirowellness@gmail.com">advancechirowellness@gmail.com</a>
+        <a href="#contact">Book an appointment</a>
+        <a href="https://www.google.com/maps/place/Lagutok+Wellness+Center/@7.0838234,125.6166862,17z/data=!4m6!3m5!1s0x32f96c3ade1aefb1:0xf870fd7762de94b2!8m2!3d7.0841801!4d125.6168901!16s%2Fg%2F11cs28khqd?hl=en-US&entry=ttu" target="_blank" rel="noopener">#69 Teodoro Palma Gil St, Obrero, Davao City</a>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <a href="https://www.facebook.com/TheCrackDealer" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/drjohnlee.dc.domtp" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@lagutokwellnesscenter" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@DrJohnLeeDC" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Lagutok Wellness Center. All rights reserved.</span>
+      <span>Feel Good, Better, Faster.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============ SLIDESHOW SCRIPT (handles every slider on the page) ============
+  Powers both the hero slider and the athletes slider (and any future
+  ones you add): tap the arrow buttons, tap a dot, or swipe left/right
+  on touch screens to change photos. Safe to paste as-is into GHL's
+  Custom Code / footer code section. -->
+<script>
+(function(){
+  document.querySelectorAll('.hero-slider').forEach(function(slider){
+    var slides = slider.querySelectorAll('.slide');
+    var dots = slider.querySelectorAll('.slider-dots .dot');
+    var prevBtn = slider.querySelector('.slider-arrow.prev');
+    var nextBtn = slider.querySelector('.slider-arrow.next');
+    var current = 0;
+    var autoTimer;
+
+    function goTo(i){
+      slides[current].classList.remove('is-active');
+      if(dots[current]) dots[current].classList.remove('is-active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      if(dots[current]) dots[current].classList.add('is-active');
+    }
+    function next(){ goTo(current + 1); }
+    function prev(){ goTo(current - 1); }
+    function restartAuto(){
+      clearInterval(autoTimer);
+      autoTimer = setInterval(next, 6000); // auto-advance every 6s
+    }
+
+    if(nextBtn) nextBtn.addEventListener('click', function(){ next(); restartAuto(); });
+    if(prevBtn) prevBtn.addEventListener('click', function(){ prev(); restartAuto(); });
+    dots.forEach(function(dot){
+      dot.addEventListener('click', function(){
+        goTo(parseInt(dot.getAttribute('data-i'), 10));
+        restartAuto();
+      });
+    });
+
+    // Swipe support (right-to-left swipe = next, left-to-right = prev)
+    var touchStartX = 0, touchEndX = 0;
+    slider.addEventListener('touchstart', function(e){
+      touchStartX = e.changedTouches[0].screenX;
+    }, {passive:true});
+    slider.addEventListener('touchend', function(e){
+      touchEndX = e.changedTouches[0].screenX;
+      var delta = touchEndX - touchStartX;
+      if(Math.abs(delta) > 40){
+        if(delta < 0){ next(); } else { prev(); }
+        restartAuto();
+      }
+    }, {passive:true});
+
+    restartAuto();
+  });
+})();
+</script>
+
+</body>
+</html>
+
+<!-- ============================================================
+  HOW TO USE THIS IN GOHIGHLEVEL
+  1. Sites > Funnels/Websites > select or create your page.
+  2. Add a "Custom Code" (HTML) element to the page body, OR
+     switch the page to "Custom Code" mode if building the whole
+     page this way.
+  3. Paste everything between <!DOCTYPE html> and </html> if using
+     a full custom page; paste just the content between <body> and
+     </body> plus the <style> block (into the page's custom CSS
+     field) if dropping into an existing GHL template.
+  4. IMAGES TO ATTACH — for every image below: upload the photo to
+     GHL's Media Library (Sites > Media > Upload), copy the URL it
+     gives you, then on the line listed, replace ONLY the text
+     between the quotes right after src=" (or href=" for the
+     favicon) with that URL. Everything else on the line — the
+     surrounding tag, the alt="..." text — stays exactly as-is.
+  5. Phone (0962 240 1658), Gmail (advancechirowellness@gmail.com),
+     address, map, hours (Mon–Sat 9AM–5PM), and social links
+     (Facebook, Instagram, TikTok, YouTube) are already filled in
+     in the header, footer, and Location/Contact section above.
+     If you'd rather use Google's official embed code for the map,
+     replace the iframe src in the "loc-map" div with the src from
+     Google Maps > Share > Embed a map.
+  6. BOOKING CALENDAR: the Contact section now embeds your live GHL
+     booking calendar directly on the page (no separate form to
+     wire up). If it doesn't render or size perfectly as delivered,
+     go to GHL > Calendars > select your calendar > Embed > Website,
+     copy that exact code, and paste it in place of the <iframe> +
+     <script> in the "booking-embed" div — same spot, official code.
+  7. SIDE GAPS ON DESKTOP: this file's CSS now forces the header,
+     every section, the trust bar, and the footer to stretch to the
+     true browser width (the "header, section, footer, .trust" rule
+     with width:100vw near the top of the <style> block) — so page
+     gaps at this point are coming from GHL's own page/row width
+     setting, not this code. If gaps still appear after pasting:
+     open the page in the GHL builder, select the Section/Row this
+     code sits in, and set its "Container/Width" option to
+     "Full Width" (not "Boxed"/"Contained") — or, if this is a full
+     Custom Code page, check Site Settings for a page-width setting.
+============================================================ -->
