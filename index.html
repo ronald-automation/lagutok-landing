@@ -722,29 +722,6 @@
     line-height:1.62;
     max-width:60ch;
   }
-  .service-figure{
-    padding:6px;
-    border-radius:18px;
-    background:var(--white);
-    border:1px solid var(--line);
-    box-shadow:0 26px 50px -34px rgba(13,38,33,.45);
-    max-width:340px;
-    width:100%;
-  }
-  .service-figure img{
-    width:100%;
-    height:auto;
-    border-radius:12px;
-  }
-  .service-figure figcaption{
-    padding:10px 8px 4px;
-    font-size:.8rem;
-    line-height:1.45;
-    color:var(--muted);
-  }
-  @media (min-width:620px) and (max-width:979px){
-    .service-figure{max-width:420px;}
-  }
   @media (min-width:980px){
     .services-layout{
       grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);
@@ -755,12 +732,6 @@
       position:sticky;
       top:108px;
     }
-    .service--feature{
-      grid-template-columns:minmax(0,1fr) minmax(0,290px);
-      gap:clamp(20px,2.6vw,36px);
-      align-items:center;
-    }
-    .service-figure{max-width:none;}
   }
 
   /* ---------- About ---------- */
@@ -1259,6 +1230,9 @@
               <div class="slide" aria-hidden="true">
                 <img src="assets/images/lagutok-images/hero-slide-5.jpg" alt="A client relaxing inside the clinic's wooden sauna" width="1204" height="1728" loading="lazy" decoding="async">
               </div>
+              <div class="slide" aria-hidden="true">
+                <img src="assets/images/lagutok-images/postural-before-after.png" alt="Client back photos before and after a course of postural correction care." width="919" height="835" loading="lazy" decoding="async">
+              </div>
 
               <button class="slider-arrow prev" type="button" aria-label="Previous photo">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
@@ -1268,11 +1242,12 @@
               </button>
 
               <div class="slider-dots" role="group" aria-label="Choose a photo">
-                <button class="dot" type="button" data-index="0" aria-label="Show photo 1 of 5" aria-current="true"><span></span></button>
-                <button class="dot" type="button" data-index="1" aria-label="Show photo 2 of 5"><span></span></button>
-                <button class="dot" type="button" data-index="2" aria-label="Show photo 3 of 5"><span></span></button>
-                <button class="dot" type="button" data-index="3" aria-label="Show photo 4 of 5"><span></span></button>
-                <button class="dot" type="button" data-index="4" aria-label="Show photo 5 of 5"><span></span></button>
+                <button class="dot" type="button" data-index="0" aria-label="Show photo 1 of 6" aria-current="true"><span></span></button>
+                <button class="dot" type="button" data-index="1" aria-label="Show photo 2 of 6"><span></span></button>
+                <button class="dot" type="button" data-index="2" aria-label="Show photo 3 of 6"><span></span></button>
+                <button class="dot" type="button" data-index="3" aria-label="Show photo 4 of 6"><span></span></button>
+                <button class="dot" type="button" data-index="4" aria-label="Show photo 5 of 6"><span></span></button>
+                <button class="dot" type="button" data-index="5" aria-label="Show photo 6 of 6"><span></span></button>
               </div>
             </div>
           </div>
@@ -1346,15 +1321,11 @@
             </div>
           </li>
 
-          <li class="service service--feature reveal">
+          <li class="service reveal">
             <div class="service-body">
               <h3>Scoliosis &amp; Postural Correction</h3>
               <p>Careful assessment and a plan for scoliosis, frozen shoulder, neck stiffness, and sciatica. We look at how you stand, sit, and move, then review progress at each treatment session.</p>
             </div>
-            <figure class="service-figure">
-              <img src="assets/images/lagutok-images/postural-before-after.png" alt="Before and after photos of a client's back during postural correction care, with cupping marks visible after treatment" width="919" height="835" loading="lazy" decoding="async">
-              <figcaption>Before and after a course of postural correction care.</figcaption>
-            </figure>
           </li>
 
           <li class="service reveal">
